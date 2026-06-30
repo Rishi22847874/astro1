@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AstroJyoti — Vedic Astrology, Kundli, Match Making, Numerology &amp; Vastu</title>
+<meta name="description" content="AstroJyoti offers authentic Vedic astrology — Kundli analysis, Match Making, Numerology and Vastu consultations with personalised remedies. Book your session online." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#0E5A43;  --emerald-dk:#0A4232; --emerald-2:#15705A;
+  --gold:#B8924A;     --gold-dk:#93722F;    --gold-soft:#DCC289;
+  --ink:#1E2A25;      --ink-2:#3C4843;      --muted:#6F7A74;
+  --bg:#FFFFFF;       --bg-2:#F7F4EC;       --bg-3:#EFE9DA;
+  --line:#E6DFCF;     --line-dk:#D8CFB8;
+  --clay:#B0432F;
+  --ivory:#F8F4EA;
+  --shadow:0 1px 2px rgba(35,40,30,.06),0 14px 34px -18px rgba(35,40,30,.28);
+  --shadow-lg:0 22px 56px -22px rgba(20,40,32,.4);
+  --gold-line:linear-gradient(90deg,var(--gold-dk),var(--gold-soft) 50%,var(--gold-dk));
+  --maxw:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:16px;background:var(--bg);color:var(--ink-2);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--ink);font-weight:700;line-height:1.16;letter-spacing:-.4px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--emerald);color:var(--ivory)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:'Inter',sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dk);display:inline-flex;align-items:center;gap:.65rem}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--gold-line)}
+.divider{height:2px;background:var(--gold-line);opacity:.7}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:'Inter',sans-serif;font-weight:600;font-size:.96rem;letter-spacing:.01em;padding:.92rem 1.9rem;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:transform .22s,box-shadow .28s,background .25s,color .25s,border-color .25s,filter .2s}
+.btn-emerald{background:#161616;color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}
+.btn-emerald:hover{background:#2E2E2E;transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(0,0,0,.6)}
+.btn-gold{background:var(--gold);color:#241a06;box-shadow:0 10px 24px -12px rgba(184,146,74,.7)}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-dk)}
+.btn-ghost:hover{border-color:var(--emerald);color:var(--emerald);transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn:focus-visible{outline:3px solid rgba(184,146,74,.5);outline-offset:2px}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:16px 0;transition:background .35s,padding .35s,box-shadow .35s,border-color .35s;border-bottom:1px solid transparent}
+header.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:11px 0;box-shadow:0 8px 24px -18px rgba(35,40,30,.5);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.3rem;color:var(--ink);letter-spacing:.2px}
+.brand .glyph{width:34px;height:34px;flex:none}
+.brand b{color:var(--gold-dk)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-size:.93rem;font-weight:500;color:var(--ink-2);position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.btn{color:#fff}
+.nav-links a.btn::after{display:none}
+.nav-cta{margin-left:.4rem}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.hamburger span{width:26px;height:2px;background:var(--ink);transition:.3s;border-radius:2px}
+
+/* hero */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden;background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(42% 55% at 84% 20%,rgba(14,90,67,.08),transparent 70%),radial-gradient(40% 50% at 10% 88%,rgba(184,146,74,.12),transparent 70%)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;width:100%}
+.hero-copy h1{font-size:clamp(2.45rem,5.3vw,4.1rem);font-weight:700;line-height:1.08;letter-spacing:-1.2px;margin:1.2rem 0 1.2rem;color:var(--ink)}
+.hero-copy h1 .accent{color:var(--gold-dk);font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:0;font-size:1.04em}
+.hero-lead{font-size:1.13rem;max-width:540px;color:var(--ink-2);font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.1rem}
+.trust{display:flex;gap:2.4rem;margin-top:3rem;flex-wrap:wrap}
+.trust .t{display:flex;flex-direction:column}
+.trust .num{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;color:var(--emerald)}
+.trust .t:nth-child(2) .num{color:var(--gold-dk)}
+.trust .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* kundli signature */
+.chart-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.chart-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow-lg);width:min(440px,94%)}
+.chart-card::before{content:"";position:absolute;top:0;left:26px;right:26px;height:3px;border-radius:3px;background:var(--gold-line)}
+.kundli{width:100%;aspect-ratio:1;display:block}
+.kundli rect,.kundli path{fill:none;stroke-width:1.7;stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.3s ease forwards .3s;stroke-linejoin:round}
+.k-em{stroke:var(--emerald)} .k-gold{stroke:var(--gold)}
+.kundli .num-t{fill:var(--muted);font-family:'Poppins',sans-serif;font-size:12px;opacity:0;animation:fadeIn .8s ease forwards 2.3s}
+.kundli .om{fill:var(--gold-dk);font-family:'Poppins',sans-serif;font-size:30px;opacity:0;animation:fadeIn 1s ease forwards 2.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+.ring-spin{position:absolute;inset:-14px;z-index:-1}
+.ring-spin circle{fill:none;stroke:var(--line-dk);stroke-width:1.3;stroke-dasharray:3 11}
+.spin{transform-origin:center;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sections */
+section{position:relative;padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:52px}
+.sec-head.center{margin:0 auto 52px;text-align:center}
+.sec-head h2{font-size:clamp(2rem,3.8vw,2.9rem);margin:1rem 0 .7rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* about */
+.about{background:var(--bg-2)}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;align-items:center}
+.about-visual{position:relative;border-radius:22px;background:#fff;border:1px solid var(--line);min-height:420px;display:flex;align-items:center;justify-content:center;padding:40px;box-shadow:var(--shadow)}
+.zodiac{width:100%;max-width:330px}
+.zodiac .ring-o{fill:none;stroke:var(--emerald);stroke-width:1.5;opacity:.75}
+.zodiac .ring-i{fill:none;stroke:var(--gold);stroke-width:1.3;opacity:.8}
+.zodiac .seg{fill:none;stroke:var(--line-dk);stroke-width:1}
+.zodiac .sym{font-size:17px;font-family:'Poppins',sans-serif}
+.about-copy h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:1rem 0 1.2rem}
+.about-copy p{margin-bottom:1.05rem;color:var(--ink-2);font-weight:300}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.7rem}
+.about-stats .num{font-family:'Poppins',sans-serif;font-size:1.85rem;font-weight:700;color:var(--emerald)}
+.about-stats div:nth-child(2) .num{color:var(--gold-dk)}
+.about-stats .lbl{font-size:.8rem;color:var(--muted)}
+
+/* services */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 26px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s}
+.price-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-line)}
+.price-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+.pc-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;background:color-mix(in srgb,var(--emerald) 10%,#fff);color:var(--emerald)}
+.pc-icon svg{width:28px;height:28px}
+.price-card h3{font-size:1.35rem;font-weight:600;color:var(--ink)}
+.pc-price{font-family:'Poppins',sans-serif;color:var(--emerald);font-size:1.7rem;font-weight:700;margin:.25rem 0 .2rem}
+.pc-price small{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--muted);font-weight:400;display:block;letter-spacing:.03em}
+.features{list-style:none;display:flex;flex-direction:column;gap:.62rem;margin:1rem 0 1.5rem;flex-grow:1}
+.features li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--ink-2);font-weight:400}
+.features li svg{width:16px;height:16px;color:var(--gold-dk);flex:none;margin-top:3px}
+.price-card .btn{width:100%}
+
+/* featured dark card */
+.price-card.featured{background:linear-gradient(165deg,var(--emerald),var(--emerald-dk));border-color:var(--emerald-dk)}
+.price-card.featured::before{background:var(--gold-line);height:3px}
+.price-card.featured .ribbon{position:absolute;top:20px;right:-1px;background:var(--gold);color:#241a06;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .9rem;border-radius:8px 0 0 8px}
+.price-card.featured .pc-icon{background:rgba(220,194,137,.16);color:var(--gold-soft)}
+.price-card.featured h3{color:var(--ivory)}
+.price-card.featured .pc-price{color:var(--gold-soft)}
+.price-card.featured .pc-price small{color:rgba(248,244,234,.7)}
+.price-card.featured .features li{color:rgba(248,244,234,.92)}
+.price-card.featured .features li svg{color:var(--gold-soft)}
+
+/* reviews */
+.reviews{background:var(--bg-2)}
+.reviews-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:46px}
+.rating-badge{display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);padding:1rem 1.5rem;border-radius:16px;box-shadow:var(--shadow)}
+.rating-badge .big{font-family:'Poppins',sans-serif;font-size:2.4rem;color:var(--emerald);font-weight:700;line-height:1}
+.rating-badge .stars{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+.rating-badge .sub{font-size:.8rem;color:var(--muted)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:.9rem;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.review-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.review-card .stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+.review-card .quote{font-family:'Cormorant Garamond',serif;font-size:1.22rem;line-height:1.5;color:var(--ink)}
+.review-meta{display:flex;align-items:center;gap:.85rem;margin-top:auto;padding-top:.4rem}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ivory);font-size:1.1rem;background:var(--emerald)}
+.review-card:nth-child(even) .avatar{background:var(--gold-dk)}
+.review-meta .name{color:var(--ink);font-weight:600;font-size:.95rem}
+.review-meta .role{color:var(--muted);font-size:.8rem}
+
+/* booking */
+.booking{background:var(--bg)}
+.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:start}
+.form-aside h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:1rem 0 1.1rem}
+.form-aside p{color:var(--muted);margin-bottom:1.5rem;font-weight:300}
+.aside-list{list-style:none;display:flex;flex-direction:column;gap:1.05rem}
+.aside-list li{display:flex;gap:1rem;align-items:flex-start}
+.aside-list .ic{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--emerald) 10%,#fff);color:var(--emerald)}
+.aside-list li:nth-child(2) .ic{background:color-mix(in srgb,var(--gold) 16%,#fff);color:var(--gold-dk)}
+.aside-list .ic svg{width:21px;height:21px}
+.aside-list strong{color:var(--ink);font-weight:600;display:block;font-size:.98rem}
+.aside-list span{color:var(--muted);font-size:.88rem}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.form-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-line)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px;display:flex;flex-direction:column;gap:.4rem}
+.field label{font-size:.84rem;color:var(--ink);font-weight:600}
+.field label .req{color:var(--clay)}
+.field input,.field select,.field textarea{font-family:'Inter',sans-serif;font-size:.95rem;color:var(--ink);background:var(--bg-2);border:1px solid var(--line-dk);border-radius:10px;padding:.78rem .95rem;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+.field textarea{resize:vertical;min-height:92px}
+.field input::placeholder,.field textarea::placeholder{color:#9a9f97}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(14,90,67,.14)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236F7A74' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.4rem}
+.field.invalid input,.field.invalid select{border-color:var(--clay);box-shadow:0 0 0 3px rgba(176,67,47,.14)}
+.err{color:var(--clay);font-size:.78rem;min-height:1em;display:none}
+.field.invalid .err{display:block}
+.form-card .btn{width:100%;margin-top:.4rem;font-size:1.02rem;padding:1.02rem}
+.form-note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:1rem}
+.form-success{display:none;text-align:center;padding:20px 6px}
+.form-success.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.success-ring{width:74px;height:74px;border-radius:50%;margin:0 auto 1.1rem;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--emerald) 12%,#fff);color:var(--emerald)}
+.success-ring svg{width:34px;height:34px}
+.form-success h3{font-size:1.6rem;margin-bottom:.5rem}
+.form-success p{color:var(--ink-2);margin-bottom:1.4rem;font-weight:300}
+.success-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* faq */
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.faq-item:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.faq-q{width:100%;text-align:left;background:none;border:0;cursor:pointer;color:var(--ink);font-family:'Poppins',sans-serif;font-size:1.04rem;font-weight:500;padding:21px 26px;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q .plus{color:var(--gold-dk);font-size:1.5rem;transition:transform .3s;flex:none;line-height:1}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 26px 21px;color:var(--ink-2);font-weight:300}
+
+/* footer */
+footer{background:linear-gradient(180deg,var(--emerald),var(--emerald-dk));color:rgba(248,244,234,.82);border-top:3px solid transparent;border-image:var(--gold-line) 1;padding:64px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:46px}
+.foot-brand .brand{margin-bottom:1rem;color:var(--ivory)}
+.foot-brand .brand b{color:var(--gold-soft)}
+.foot-brand p{color:rgba(248,244,234,.66);font-size:.92rem;font-weight:300;max-width:280px}
+.foot-col h4{font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:1.1rem;font-weight:700}
+.foot-col a,.foot-col p{display:block;color:rgba(248,244,234,.78);font-size:.92rem;margin-bottom:.65rem;font-weight:400;transition:color .2s}
+.foot-col a:hover{color:var(--gold-soft)}
+.socials{display:flex;gap:.7rem;margin-top:.4rem}
+.socials a{width:40px;height:40px;border:1px solid rgba(248,244,234,.25);border-radius:11px;display:flex;align-items:center;justify-content:center;color:rgba(248,244,234,.8);transition:.25s}
+.socials a:hover{color:var(--emerald-dk);background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px}
+.foot-bottom{border-top:1px solid rgba(248,244,234,.18);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:rgba(248,244,234,.6);font-size:.82rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:38px}
+  .chart-wrap{order:-1;max-width:380px;margin:0 auto}
+  .about-grid,.form-grid{grid-template-columns:1fr;gap:38px}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  .review-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(320px,82vw);background:#fff;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.7rem;padding:40px;transform:translateX(105%);transition:transform .4s ease;box-shadow:-10px 0 40px -20px rgba(35,40,30,.5);z-index:70}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:1.1rem}
+  .hamburger{display:flex;z-index:80}
+  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.active span:nth-child(2){opacity:0}
+  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:68px 0}
+  .price-grid,.review-grid,.foot-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:26px}
+  .trust{gap:1.6rem}
+  .reviews-top{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .kundli rect,.kundli path{stroke-dashoffset:0}
+  .kundli .num-t,.kundli .om{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand" aria-label="AstroJyoti home">
+      <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#0E5A43" stroke-width="1.5"/>
+        <path d="M20 4 L23.4 16.6 L36 20 L23.4 23.4 L20 36 L16.6 23.4 L4 20 L16.6 16.6 Z" fill="#B8924A"/>
+        <circle cx="20" cy="20" r="2.6" fill="#0E5A43"/>
+      </svg>
+      Astro<b>Jyoti</b>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book Online</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#booking" class="btn btn-emerald nav-cta">Book a Session</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Authentic Vedic Astrology · Since 2007</span>
+      <h1>Guidance <span class="accent">written</span><br>in the stars</h1>
+      <p class="hero-lead">Kundli analysis, match making, numerology and vastu — personalised
+      remedies from experienced acharyas, delivered to you wherever you are in the world.
+      Clarity for marriage, career, home and every turning point.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-emerald">Book a Consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="trust">
+        <div class="t"><span class="num">18+</span><span class="lbl">Years of practice</span></div>
+        <div class="t"><span class="num">25,000+</span><span class="lbl">Consultations</span></div>
+        <div class="t"><span class="num">4.9★</span><span class="lbl">Client rating</span></div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg class="ring-spin spin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg>
+      <div class="chart-card">
+        <svg class="kundli" viewBox="0 0 300 300" role="img" aria-label="Vedic birth chart">
+          <rect class="k-em" x="8" y="8" width="284" height="284" rx="2"/>
+          <path class="k-gold" d="M8 8 L292 292 M292 8 L8 292"/>
+          <path class="k-em" d="M150 8 L292 150 L150 292 L8 150 Z"/>
+          <text class="num-t" x="150" y="42" text-anchor="middle">I</text>
+          <text class="num-t" x="80" y="82" text-anchor="middle">II</text>
+          <text class="num-t" x="44" y="120" text-anchor="middle">III</text>
+          <text class="num-t" x="80" y="225" text-anchor="middle">V</text>
+          <text class="num-t" x="150" y="268" text-anchor="middle">VII</text>
+          <text class="num-t" x="222" y="225" text-anchor="middle">IX</text>
+          <text class="num-t" x="258" y="120" text-anchor="middle">XI</text>
+          <text class="num-t" x="222" y="82" text-anchor="middle">XII</text>
+          <text class="om" x="150" y="162" text-anchor="middle">ॐ</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <svg class="zodiac spin" viewBox="0 0 360 360" aria-hidden="true">
+        <circle class="ring-o" cx="180" cy="180" r="170"/>
+        <circle class="ring-i" cx="180" cy="180" r="60"/>
+        <circle class="seg" cx="180" cy="180" r="130"/>
+        <g class="seg"><line x1="180" y1="10" x2="180" y2="350"/><line x1="10" y1="180" x2="350" y2="180"/><line x1="60" y1="60" x2="300" y2="300"/><line x1="300" y1="60" x2="60" y2="300"/></g>
+        <g class="sym" fill="#0E5A43"><text x="180" y="40" text-anchor="middle">♈</text><text x="320" y="135" text-anchor="middle">♊</text><text x="320" y="245" text-anchor="middle">♌</text><text x="180" y="335" text-anchor="middle">♎</text><text x="40" y="245" text-anchor="middle">♐</text><text x="40" y="135" text-anchor="middle">♒</text></g>
+        <g class="sym" fill="#93722F"><text x="270" y="70" text-anchor="middle">♉</text><text x="335" y="190" text-anchor="middle">♋</text><text x="270" y="305" text-anchor="middle">♍</text><text x="90" y="305" text-anchor="middle">♏</text><text x="25" y="190" text-anchor="middle">♑</text><text x="90" y="70" text-anchor="middle">♓</text></g>
+        <text x="180" y="190" text-anchor="middle" fill="#93722F" style="font-family:'Poppins',sans-serif;font-size:32px">ॐ</text>
+      </svg>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">The Practice</span>
+      <h2>Where ancient science meets your real questions</h2>
+      <p>AstroJyoti was founded on a simple belief — that the timeless mathematics of
+      Vedic jyotish should give you clear, practical answers, not vague predictions.
+      Every reading begins with your exact birth chart and ends with remedies you can
+      actually follow.</p>
+      <p>Our acharyas blend classical Parashari and Nadi techniques with decades of
+      hands-on counselling. Whether you are weighing a marriage, planning a new home,
+      changing careers or simply seeking peace of mind, you leave with direction you
+      can trust — in Hindi or English, from anywhere in the world.</p>
+      <div class="about-stats">
+        <div><div class="num">12,000+</div><div class="lbl">Kundlis analysed</div></div>
+        <div><div class="num">40+</div><div class="lbl">Countries served</div></div>
+        <div><div class="num">100%</div><div class="lbl">Confidential</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">What we offer</span>
+      <h2>Consultations &amp; Pricing</h2>
+      <p>Transparent, fixed pricing. Every detail of each reading is listed right on the card —
+      choose one and book your slot below.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card featured reveal">
+        <span class="ribbon">Most Detailed</span>
+        <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 4l16 16M20 4L4 20M12 4l8 8-8 8-8-8z"/></svg></div>
+        <h3>Kundli</h3>
+        <div class="pc-price">₹11,000<small>Complete birth chart reading</small></div>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Personalized Kundli Analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Dasha &amp; Transit Analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Career &amp; Finance Report</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Marriage &amp; Relationships Analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Health &amp; Longevity Overview</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Children &amp; Family Guidance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Property &amp; Vehicle Yogas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Foreign Travel / Settlement</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Business &amp; Partnership Analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Dosha Identification &amp; Remedies</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Gemstone Recommendation</li>
+        </ul>
+        <a href="#booking" class="btn btn-gold" data-service="Kundli Reading — ₹11,000">Book Now</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></svg></div>
+        <h3>Match Making</h3>
+        <div class="pc-price">₹11,000<small>Guna Milan &amp; compatibility</small></div>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Detailed birth chart analysis of both partners</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Guna Milan (Ashtakoot score) with explanation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Mangal Dosha analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Nadi Dosha analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Planetary compatibility (Moon, Venus, Mars)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Emotional, financial &amp; physical compatibility insights</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Remedies &amp; suggestions for low match scores</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Muhurat (auspicious date) for engagement / marriage</li>
+        </ul>
+        <a href="#booking" class="btn btn-emerald" data-service="Match Making — ₹11,000">Book Now</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 3v18M6 7l12 10M18 7L6 17"/></svg></div>
+        <h3>Numerology</h3>
+        <div class="pc-price">₹5,100<small>Numbers &amp; name correction</small></div>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Life Path, Destiny &amp; Personality Number calculation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Name correction using numerology principles</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Compatibility with birth date and name</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Lucky days, dates, years, numbers &amp; colours</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Mobile, vehicle &amp; house number compatibility</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Signature analysis and correction advice</li>
+        </ul>
+        <a href="#booking" class="btn btn-emerald" data-service="Numerology Session — ₹5,100">Book Now</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V11l7-5 7 5v8M5 19h14M10 19v-5h4v5"/></svg></div>
+        <h3>Vastu</h3>
+        <div class="pc-price">From ₹2,15,000<small>Starting price · remote &amp; on-site</small></div>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Remote consultations for Vastu corrections &amp; enhancements</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Comprehensive guidance for new construction projects</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Customised remedies for Vastu-related issues in properties</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Detailed analysis for harmony &amp; positive energy flow</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Personalised assessments for homes &amp; workplaces</li>
+        </ul>
+        <a href="#booking" class="btn btn-emerald" data-service="Vastu Consultation — from ₹2,15,000">Book Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kind words</span>
+      <h2>Trusted by thousands of families</h2>
+    </div>
+    <div class="reviews-top reveal">
+      <p style="max-width:520px;color:var(--muted)">Real experiences from clients across India and
+      abroad who found clarity, timing and peace of mind through their readings.</p>
+      <div class="rating-badge">
+        <div class="big">4.9</div>
+        <div><div class="stars">★★★★★</div><div class="sub">Based on 1,800+ verified reviews</div></div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“Our match making session was incredibly thorough. The guna milan was explained clearly and the remedies for our mangal dosha gave both families peace of mind.”</p><div class="review-meta"><div class="avatar">P</div><div><div class="name">Priya Sharma</div><div class="role">Match Making · New Delhi</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“The kundli reading pinpointed exactly when my career would shift — and it did, within the month. Practical remedies, no fear, just honest direction.”</p><div class="review-meta"><div class="avatar">R</div><div><div class="name">Rohan Mehta</div><div class="role">Kundli Reading · Mumbai</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“The numerology name correction was the best decision for my new business. Everything from lucky dates to my signature was explained with patience.”</p><div class="review-meta"><div class="avatar">A</div><div><div class="name">Ananya Iyer</div><div class="role">Numerology · Bengaluru</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“We did a remote vastu consultation before our home construction. Clear, well-planned corrections that completely changed the feel of the house.”</p><div class="review-meta"><div class="avatar">V</div><div><div class="name">Vikram Singh</div><div class="role">Vastu · Jaipur</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“Booked from Canada and the whole session was over video in Hindi. Felt like sitting with family. The muhurat suggestions were perfect for our engagement.”</p><div class="review-meta"><div class="avatar">N</div><div><div class="name">Neha Gupta</div><div class="role">Match Making · Toronto</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="quote">“Detailed, calm and genuine. The dasha analysis helped me plan a property purchase with real confidence. Highly recommend AstroJyoti.”</p><div class="review-meta"><div class="avatar">A</div><div><div class="name">Arjun Reddy</div><div class="role">Kundli Reading · Hyderabad</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="wrap form-grid">
+    <div class="form-aside reveal">
+      <span class="eyebrow">Book your slot</span>
+      <h2>Request a consultation</h2>
+      <p>Share your details and your question. We will confirm your appointment slot and call
+      you at the chosen time — by phone or video, in Hindi or English.</p>
+      <ul class="aside-list">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><strong>Sessions over phone &amp; video</strong><span>Secure, private and from anywhere in the world.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><strong>Bring your birth details</strong><span>Date, exact time and place of birth give the most accurate reading.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Easy payments</strong><span>UPI, cards and net banking accepted after your slot is confirmed.</span></div></li>
+      </ul>
+    </div>
+    <div class="form-card reveal">
+      <form id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="name">Full name <span class="req">*</span></label><input type="text" id="name" name="name" placeholder="Your name" autocomplete="name"><span class="err">Please enter your name.</span></div>
+          <div class="field"><label for="phone">Phone / WhatsApp <span class="req">*</span></label><input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel"><span class="err">Enter a valid phone number.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+          <div class="field"><label for="service">Service <span class="req">*</span></label>
+            <select id="service" name="service">
+              <option value="" disabled selected>Select a service</option>
+              <option>Kundli Reading — ₹11,000</option>
+              <option>Match Making — ₹11,000</option>
+              <option>Numerology Session — ₹5,100</option>
+              <option>Vastu Consultation — from ₹2,15,000</option>
+            </select><span class="err">Please choose a service.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob"><span class="err"></span></div>
+          <div class="field"><label for="tob">Time of birth</label><input type="time" id="tob" name="tob"><span class="err"></span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="pob">Place of birth</label><input type="text" id="pob" name="pob" placeholder="City, Country"><span class="err"></span></div>
+          <div class="field"><label for="pref">Preferred date</label><input type="date" id="pref" name="pref"><span class="err"></span></div>
+        </div>
+        <div class="field"><label for="message">Your question / message</label><textarea id="message" name="message" placeholder="Tell us briefly what you'd like guidance on…"></textarea><span class="err"></span></div>
+        <button type="submit" class="btn btn-emerald">Request my booking</button>
+        <p class="form-note">We respond within 24 hours · Your details stay 100% confidential.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="success-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Request received</h3>
+        <p id="successText">Thank you! Your booking request is ready. Send it to us on WhatsApp or email and we'll confirm your slot shortly.</p>
+        <div class="success-actions">
+          <a href="#" id="waLink" class="btn btn-emerald" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a href="#" id="mailLink" class="btn btn-ghost">Send via Email</a>
+        </div>
+        <p class="form-note"><a href="#" id="resetForm" style="color:var(--emerald)">Make another booking</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q">Can the readings be done online?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Every consultation is conducted securely over phone or video call. You can book from anywhere in the world and we will call you at your chosen appointment time.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What details do I need to provide?<span class="plus">+</span></button><div class="faq-a"><p>For astrology and match making, your date of birth, exact time of birth and place of birth give the most accurate chart. For numerology we use your full name and birth date, and for vastu we may ask for a floor plan or photos of the space.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What will my session be like?<span class="plus">+</span></button><div class="faq-a"><p>Each session is tailored to your specific questions. The acharya explains what your chart shows in plain language and gives you practical, doable remedies — no fear-based predictions, just honest direction.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Which languages are available?<span class="plus">+</span></button><div class="faq-a"><p>Consultations are offered in both Hindi and English. Let us know your preference when you book.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What are the payment options?<span class="plus">+</span></button><div class="faq-a"><p>Once your slot is confirmed we accept UPI, debit/credit cards and net banking. International clients can pay by card. Payment details are shared on confirmation.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">How soon can I get an appointment?<span class="plus">+</span></button><div class="faq-a"><p>Most appointments are scheduled within 2–4 days of your request. Share a preferred date in the booking form and we will confirm the closest available slot.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="brand">
+          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#DCC289" stroke-width="1.5"/>
+            <path d="M20 4 L23.4 16.6 L36 20 L23.4 23.4 L20 36 L16.6 23.4 L4 20 L16.6 16.6 Z" fill="#DCC289"/>
+            <circle cx="20" cy="20" r="2.6" fill="#0A4232"/>
+          </svg>
+          Astro<b>Jyoti</b>
+        </a>
+        <p>Authentic Vedic astrology, kundli, match making, numerology and vastu — clear guidance
+        and practical remedies for every turning point in life.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><a href="#about">About</a><a href="#services">Services</a><a href="#booking">Book Online</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
+      <div class="foot-col"><h4>Services</h4><a href="#booking">Kundli — ₹11,000</a><a href="#booking">Match Making — ₹11,000</a><a href="#booking">Numerology — ₹5,100</a><a href="#booking">Vastu — from ₹2,15,000</a></div>
+      <div class="foot-col"><h4>Get in touch</h4>
+        <p>Mon–Sat · 10:00–19:00 IST</p>
+        <p><a href="mailto:hello@astrojyoti.com">hello@astrojyoti.com</a></p>
+        <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+        <div class="socials">
+          <a href="https://instagram.com/astrojyoti" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+          <a href="https://youtube.com/@astrojyoti" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+          <a href="https://facebook.com/astrojyoti" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AstroJyoti. All rights reserved.</span>
+      <span>For guidance &amp; wellbeing. Not a substitute for professional medical, legal or financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+const burger=document.getElementById('hamburger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{const open=links.classList.toggle('open');burger.classList.toggle('active',open);burger.setAttribute('aria-expanded',open);});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.classList.remove('active');burger.setAttribute('aria-expanded',false);}));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');q.addEventListener('click',()=>{const open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});});
+const serviceSelect=document.getElementById('service');
+document.querySelectorAll('[data-service]').forEach(btn=>{btn.addEventListener('click',()=>{const val=btn.getAttribute('data-service');[...serviceSelect.options].forEach(o=>{if(o.value===val)serviceSelect.value=val;});});});
+const form=document.getElementById('bookingForm');const success=document.getElementById('formSuccess');
+const WHATSAPP_NUMBER='919876543210';const BUSINESS_EMAIL='hello@astrojyoti.com';
+function setError(id,on){document.getElementById(id).closest('.field').classList.toggle('invalid',on);}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();const phone=document.getElementById('phone').value.trim();
+  const email=document.getElementById('email').value.trim();const service=document.getElementById('service').value;let ok=true;
+  setError('name',!name);if(!name)ok=false;
+  const phoneOk=/^[+]?[\d\s\-()]{8,16}$/.test(phone);setError('phone',!phoneOk);if(!phoneOk)ok=false;
+  const emailOk=email===''||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);setError('email',!emailOk);if(!emailOk)ok=false;
+  setError('service',!service);if(!service)ok=false;
+  if(!ok){form.querySelector('.invalid input,.invalid select')?.focus();return;}
+  const dob=document.getElementById('dob').value,tob=document.getElementById('tob').value;
+  const pob=document.getElementById('pob').value.trim(),pref=document.getElementById('pref').value;
+  const msg=document.getElementById('message').value.trim();
+  const lines=['New booking request — AstroJyoti','','Name: '+name,'Phone: '+phone,email?'Email: '+email:'','Service: '+service,dob?'Date of birth: '+dob:'',tob?'Time of birth: '+tob:'',pob?'Place of birth: '+pob:'',pref?'Preferred date: '+pref:'',msg?'Message: '+msg:''].filter(Boolean);
+  const text=lines.join('\n');
+  document.getElementById('waLink').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(text);
+  document.getElementById('mailLink').href='mailto:'+BUSINESS_EMAIL+'?subject='+encodeURIComponent('Booking request — '+service)+'&body='+encodeURIComponent(text);
+  document.getElementById('successText').textContent='Thank you, '+name+'! Your request for "'+service+'" is ready. Send it to us on WhatsApp or email and we\'ll confirm your slot within 24 hours.';
+  form.style.display='none';success.classList.add('show');success.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('resetForm').addEventListener('click',function(e){e.preventDefault();form.reset();form.querySelectorAll('.invalid').forEach(f=>f.classList.remove('invalid'));success.classList.remove('show');form.style.display='block';form.scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+</body>
+</html>
